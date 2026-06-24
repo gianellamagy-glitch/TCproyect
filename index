@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Analizador de Recetas PDF</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #0f172a;
+      color: white;
+    }
+
+    /* LOGIN */
+    .login {
+      width: 35%;
+      background: #111827;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login input {
+      width: 70%;
+      margin: 10px;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+    }
+
+    .login button {
+      padding: 10px 20px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* PANEL */
+    .panel {
+      width: 65%;
+      padding: 20px;
+      overflow-y: auto;
+      background: #0b1220;
+    }
+
+    .box {
+      background: #1f2937;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+
+    .token {
+      display: inline-block;
+      padding: 6px 10px;
+      margin: 5px;
+      background: #334155;
+      border-radius: 6px;
+    }
+
+    .aut {
+      display: block;
+      margin: 5px 0;
+      padding: 6px;
+      background: #0ea5e9;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login">
+  <h2>LOGIN</h2>
+  <input type="text" placeholder="Usuario">
+  <input type="password" placeholder="Contraseña">
+  <button onclick="login()">Ingresar</button>
+</div>
+
+<!-- PANEL -->
+<div class="panel">
+  <h2>📄 Analizador de PDF de Recetas</h2>
+
+  <div class="box">
+    <input type="file" id="file" accept=".pdf">
+    <button onclick="leerPDF()">Procesar PDF</button>
+  </div>
+
+  <div class="box">
+    <h3>🔹 Tokens</h3>
+    <div id="tokens"></div>
+  </div>
+
+  <div class="box">
+    <h3>🔹 Autómatas por token</h3>
+    <div id="automatas"></div>
+  </div>
+
+  <div class="box">
+    <h3>🔹 Análisis sintáctico</h3>
+    <div id="sintaxis"></div>
+  </div>
+</div>
+
+<script>
+function login() {
+  alert("Login exitoso (simulado)");
+}
+
+/* 🔥 SIMULACIÓN DE PDF */
+function leerPDF() {
+  // Simulamos contenido de receta
+  let texto = "RECETA arroz 2 huevos aceite mezclar cocinar servir";
+
+  let tokens = texto.split(" ");
+
+  mostrarTokens(tokens);
+  mostrarAutomatas(tokens);
+  analisisSintactico(tokens);
+}
+
+/* TOKENS */
+function mostrarTokens(tokens) {
+  let div = document.getElementById("tokens");
+  div.innerHTML = "";
+
+  tokens.forEach(t => {
+    div.innerHTML += `<span class="token">${t}</span>`;
+  });
+}
+
+/* AUTÓMATAS */
+function mostrarAutomatas(tokens) {
+  let div = document.getElementById("automatas");
+  div.innerHTML = "";
+
+  tokens.forEach(t => {
+    let automata = "";
+
+    if (!isNaN(t)) {
+      automata = "AUTOMATA A1 → Número válido";
+    } 
+    else if (["arroz","huevos","aceite"].includes(t)) {
+      automata = "AUTOMATA A2 → Ingrediente detectado";
+    } 
+    else if (["mezclar","cocinar","servir"].includes(t)) {
+      automata = "AUTOMATA A3 → Acción de receta";
+    } 
+    else {
+      automata = "AUTOMATA A0 → Token desconocido";
+    }
+
+    div.innerHTML += `<div class="aut">${t} → ${automata}</div>`;
+  });
+}
+
+/* ANÁLISIS SINTÁCTICO */
+function analisisSintactico(tokens) {
+  let ingredientes = tokens.filter(t =>
+    ["arroz","huevos","aceite"].includes(t)
+  );
+
+  let acciones = tokens.filter(t =>
+    ["mezclar","cocinar","servir"].includes(t)
+  );
+
+  document.getElementById("sintaxis").innerHTML = `
+    <p><b>Estructura:</b> RECETA → INGREDIENTES + ACCIONES</p>
+    <p><b>Ingredientes:</b> ${ingredientes.join(", ")}</p>
+    <p><b>Acciones:</b> ${acciones.join(", ")}</p>
+  `;
+}
+</script>
+
+</body>
+</html>
